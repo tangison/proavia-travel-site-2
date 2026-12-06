@@ -13,6 +13,7 @@ interface ToursDirectoryPageProps {
 
 const CATEGORIES: { id: TourCategory; label: string }[] = [
   { id: 'all', label: 'All experiences' },
+  { id: 'wildlife', label: 'Etosha & wildlife' },
   { id: 'coast', label: 'Coast and marine' },
   { id: 'desert', label: 'Desert routes' },
   { id: 'culture', label: 'Culture and heritage' },
@@ -66,7 +67,7 @@ export function ToursDirectoryPage({
             Guided Namibia tours and expeditions.
           </h1>
           <p className="mt-4 text-base md:text-lg text-white/85 max-w-2xl leading-relaxed">
-            Book a set day tour from Walvis Bay or ask our local team to plan a multi-day route around your arrival dates.
+            Book an Etosha National Park safari, a coastal or desert expedition, or a custom multi-day route departing anywhere in Namibia.
           </p>
         </div>
       </section>

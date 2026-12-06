@@ -30,7 +30,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 const SITE_TITLE = 'ProAvia Travel & Tours | Namibia Tours, Transfers and Car Hire';
 const SITE_DESCRIPTION =
-  'Namibia guided tours, 4x4 car hire, airport transfers, accommodation curation, and tailored travel logistics from Walvis Bay and Windhoek.';
+  'Nationwide Namibia Etosha safaris, guided tours, unbranded 4x4 hire, VIP executive transport, staff & crew shuttles, lodges, and flight support across all 14 regions.';
 const SITE_URL = getSiteUrl();
 
 const STRUCTURED_DATA = {
@@ -63,7 +63,7 @@ const STRUCTURED_DATA = {
         addressRegion: 'Erongo',
         addressCountry: 'NA',
       },
-      areaServed: ['Walvis Bay', 'Swakopmund', 'Windhoek', 'Namibia'],
+      areaServed: ['Namibia', 'Etosha National Park', 'Sossusvlei', 'Damaraland', 'Windhoek', 'Walvis Bay', 'Swakopmund', 'Skeleton Coast', 'Zambezi', 'Fish River Canyon'],
       sameAs: [PROAVIA_CONTACT.ntbDirectoryUrl, PROAVIA_CONTACT.facebookUrl],
     },
   ],

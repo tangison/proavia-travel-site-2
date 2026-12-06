@@ -81,7 +81,7 @@ export function FinalCallSection({ onOpenQuote }: FinalCallSectionProps) {
           ref={eyebrowRef}
           className="relative z-10 text-xs md:text-sm font-semibold text-[var(--pa-champagne)] tracking-[0.12em] mb-5"
         >
-          Direct Walvis Bay booking desk
+          Nationwide Namibia booking, VIP &amp; staff desk
           <span aria-hidden="true" className="block w-24 h-[1px] mx-auto mt-2.5 pa-gold-line opacity-85" />
         </span>
 

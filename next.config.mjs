@@ -5,7 +5,7 @@ const nextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
-  allowedDevOrigins: ['*.run.app', '*.europe-west1.run.app', 'localhost', '127.0.0.1'],
+  allowedDevOrigins: ['*.run.app', '*.europe-west1.run.app', '*.europe-west2.run.app', 'localhost', '127.0.0.1'],
   async headers() {
     return [
       {

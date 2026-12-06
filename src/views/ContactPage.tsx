@@ -35,7 +35,7 @@ export function ContactPage() {
             Let's make your trip happen.
           </h1>
           <p className="mt-4 text-base md:text-lg text-white/85 max-w-2xl leading-relaxed">
-            Tell our Walvis Bay and Windhoek team what you have in mind. We confirm availability, routing, and final written pricing directly.
+            Tell our nationwide team what you need anywhere in Namibia—Etosha safaris, unbranded 4x4s, VIP executive vehicles, or staff shuttles.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
@@ -80,7 +80,7 @@ export function ContactPage() {
               <span className="text-xs font-semibold text-[var(--pa-gold-accessible)]">Quotation</span>
               <h3 className="mt-2 text-base font-semibold text-[var(--pa-navy)]">Receive confirmed pricing</h3>
               <p className="mt-1.5 text-sm text-[var(--pa-ink-muted)] leading-relaxed">
-                Our Walvis Bay team verifies live availability and issues an itemised written quotation.
+                Our nationwide dispatch team verifies live availability and issues an itemised written quotation.
               </p>
             </div>
             <div className="pa-glass-card rounded-2xl p-6">

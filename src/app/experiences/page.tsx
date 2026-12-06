@@ -6,7 +6,7 @@ import { buildPageMetadata } from '../../lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Namibia Gallery and Questions',
   description:
-    'Browse photographs from Walvis Bay, Sandwich Harbour, Spitzkoppe, and Etosha alongside practical answers before booking.',
+    'Browse photographs from Etosha National Park, Sandwich Harbour, Spitzkoppe, Skeleton Coast, and Swakopmund alongside practical answers before booking.',
   path: '/experiences/',
   image: MEDIA.moonValley,
   imageAlt: 'Travellers overlooking Moon Valley canyon in Namibia at sunset',

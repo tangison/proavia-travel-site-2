@@ -81,10 +81,10 @@ export function MetricsShowcaseSection({ onOpenQuote }: MetricsShowcaseSectionPr
       detail: 'Guided tours, airport transfers, 4x4 car hire, stays, flights, and visa guidance.',
     },
     {
-      eyebrow: 'Across Namibia',
-      value: '03',
+      eyebrow: 'Nationwide coverage',
+      value: '14',
       title: 'Namibian regions',
-      detail: 'The Atlantic coast, the Namib desert dunes, and Etosha wildlife reserves.',
+      detail: 'Operating everywhere across Namibia—from Etosha, Zambezi, and Damaraland to Windhoek, Sossusvlei, Fish River Canyon, and the coast.',
     },
     {
       eyebrow: 'Direct accountability',
@@ -163,10 +163,10 @@ export function MetricsShowcaseSection({ onOpenQuote }: MetricsShowcaseSectionPr
         >
           <div className="max-w-2xl">
             <span className="block text-xs font-semibold text-[var(--pa-champagne)] mb-2">
-              One desk in Walvis Bay
+              Nationwide Namibia dispatch
             </span>
             <p className="font-display text-2xl md:text-4xl font-semibold text-white leading-snug">
-              Combine guided tours, an unbranded 4x4 rental, and airport pickups in one written quote.
+              Combine Etosha safaris, guided tours, unbranded 4x4s, and VIP or staff shuttles across Namibia in one written quote.
             </p>
           </div>
 

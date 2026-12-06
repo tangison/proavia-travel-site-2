@@ -6,7 +6,7 @@ import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, Compass, MapPin, MessageCircle } from 'lucide-react';
-import { PROAVIA_CONTACT, SERVICE_DIVISIONS, type ServiceOption } from '../data/proaviaData';
+import { PROAVIA_CONTACT, SERVICE_DIVISIONS, TOURS, type ServiceOption } from '../data/proaviaData';
 import { BTN } from '../styles/tokens';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -181,7 +181,7 @@ export function ServicesSection({
             Namibia, planned around your dates.
           </h2>
           <p className="mt-3 text-base md:text-lg text-[var(--pa-ink-muted)] leading-relaxed">
-            Book a single day excursion, hire an unbranded Toyota Fortuner 4x4, or combine transfers and lodges under one Walvis Bay itinerary.
+            Book an Etosha wildlife safari, hire an unbranded Toyota Fortuner 4x4, arrange VIP & staff shuttles, or combine tours and lodges anywhere in Namibia.
           </p>
         </div>
 
@@ -314,7 +314,7 @@ export function ServicesSection({
                           href="/services/tours/"
                           className={`mt-4 ${BTN.primary} justify-between gap-5 min-h-[48px] px-6 py-3 text-sm`}
                         >
-                          <span>See all 8 tours</span>
+                          <span>See all {TOURS.length} tours</span>
                           <ArrowRight className="w-4 h-4" />
                         </Link>
                       </div>
@@ -397,7 +397,7 @@ export function ServicesSection({
         <div className="mt-8 p-7 sm:p-9 bg-gradient-to-br from-[var(--pa-navy)] via-[var(--pa-navy-brand)] to-[var(--pa-navy-deep)] text-white rounded-2xl md:rounded-[28px] flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-[0_18px_46px_rgba(7,27,43,0.28)]">
           <div>
             <h3 className="font-display text-2xl md:text-3xl font-semibold text-white">
-              Your entire trip. One local team.
+              All of Namibia. One local team.
             </h3>
             <p className="mt-1.5 text-sm md:text-base text-[var(--pa-sand)]/85">
               Combine tours, transport, and accommodation into a journey that works for you.

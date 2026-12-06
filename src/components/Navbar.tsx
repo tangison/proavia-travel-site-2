@@ -58,6 +58,12 @@ const RAIL_LINKS: NavItemConfig[] = [
       '/services/airport-assistance/',
     ],
   },
+  {
+    label: 'VIP, STAFF & CORPORATE',
+    overlayLabel: 'VIP, Staff & Corporate',
+    path: '/services/corporate/',
+    matchPrefixes: ['/services/corporate/'],
+  },
   { label: 'ABOUT US', overlayLabel: 'About Us', path: '/about/', matchPrefixes: ['/about/'] },
   { label: 'GALLERY & FAQS', overlayLabel: 'Gallery & FAQs', path: '/experiences/', matchPrefixes: ['/experiences/'] },
   { label: 'CONTACT', overlayLabel: 'Contact', path: '/contact/', matchPrefixes: ['/contact/'] },
@@ -71,16 +77,11 @@ const OVERLAY_LINKS: NavItemConfig[] = [
   RAIL_LINKS[2],
   RAIL_LINKS[3],
   RAIL_LINKS[4],
-  {
-    label: 'CORPORATE & GROUP',
-    overlayLabel: 'Corporate & Group',
-    path: '/services/corporate/',
-    matchPrefixes: ['/services/corporate/'],
-  },
   RAIL_LINKS[5],
   RAIL_LINKS[6],
   RAIL_LINKS[7],
   RAIL_LINKS[8],
+  RAIL_LINKS[9],
 ];
 
 function isRouteActive(currentPath: string, item: NavItemConfig): boolean {
@@ -227,7 +228,7 @@ export function Navbar({ currentPath, onNavigate, onOpenQuote }: NavbarProps) {
                 href={item.path}
                 onClick={(e) => handleLinkClick(e, item.path)}
                 aria-current={isCurrent ? 'page' : undefined}
-                className={`group flex items-center justify-between gap-2 min-h-[36px] py-1.5 px-2 -mx-2 rounded-lg text-[11px] font-semibold tracking-[0.045em] transition-all duration-200 hover:translate-x-0.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[var(--pa-navy)] focus-visible:outline-offset-1 ${
+                className={`group flex items-center justify-between gap-2 min-h-[33px] py-1 px-2 -mx-2 rounded-lg text-[11px] font-semibold tracking-[0.045em] transition-all duration-200 hover:translate-x-0.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[var(--pa-navy)] focus-visible:outline-offset-1 ${
                   isCurrent
                     ? 'text-[var(--pa-navy)] bg-[var(--pa-navy)]/[0.06]'
                     : 'text-[var(--pa-ink)]/85 hover:text-[var(--pa-navy)]'
@@ -405,7 +406,7 @@ export function Navbar({ currentPath, onNavigate, onOpenQuote }: NavbarProps) {
           </div>
 
           <p className="mt-auto pt-8 text-xs font-semibold tracking-[0.08em] text-[var(--pa-champagne)]">
-            WALVIS BAY · WINDHOEK · NAMIBIA
+            ALL OF NAMIBIA · ETOSHA · COAST · DESERT · VIP & STAFF
           </p>
         </div>
       </div>

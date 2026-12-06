@@ -126,11 +126,11 @@ function LegalDocumentTemplate({
 const TERMS_SECTIONS: LegalSection[] = [
   {
     title: '1. Scope of services and company identity',
-    body: `${PROAVIA_CONTACT.companyName} is operated by ${PROAVIA_CONTACT.legalName}, registered with the Namibia Tourism Board (Erongo Region). We coordinate guided desert and marine tours, unbranded 4x4 vehicle hire, airport and city transfers, lodge accommodation, and flight or visa checklist support across Namibia.`,
+    body: `${PROAVIA_CONTACT.companyName} is operated by ${PROAVIA_CONTACT.legalName}, registered with the Namibia Tourism Board. We coordinate Etosha wildlife safaris, guided desert and coastal tours, unbranded 4x4 vehicle hire, discreet VIP & diplomatic transport, staff and crew shuttles, airport and airstrip transfers, lodge accommodation, and flight or visa checklist support nationwide across all 14 regions of Namibia.`,
   },
   {
     title: '2. Quotations, pricing, and confirmation',
-    body: 'Displayed starting rates on this website are indicative estimates in US dollars (US$) and may vary by season, group size, fuel surcharges, conservancy fees, and vehicle class. Submitting a quote request or itinerary plan does not create a confirmed booking. A booking becomes binding only after our Walvis Bay desk confirms live availability in writing and applicable deposit terms are satisfied.',
+    body: 'Displayed starting rates on this website are indicative estimates in US dollars (US$) and may vary by season, group size, fuel surcharges, conservancy fees, and vehicle class. Submitting a quote request or itinerary plan does not create a confirmed booking. A booking becomes binding only after our Namibia operations desk confirms live availability in writing and applicable deposit terms are satisfied.',
   },
   {
     title: '3. Traveller and driver responsibilities',
@@ -254,7 +254,7 @@ export function CookiesPage() {
 const REFUND_SECTIONS: LegalSection[] = [
   {
     title: '1. Written confirmation before payment',
-    body: 'Website quote requests require zero upfront card payment. Once our Walvis Bay team confirms live availability, your itemised written quotation specifies the exact deposit requirement, balance due date, and supplier-specific cancellation schedule before you confirm.',
+    body: 'Website quote requests require zero upfront card payment. Once our Namibia operations team confirms live availability, your itemised written quotation specifies the exact deposit requirement, balance due date, and supplier-specific cancellation schedule before you confirm.',
   },
   {
     title: '2. Standard cancellation schedule (day tours & excursions)',
@@ -262,11 +262,11 @@ const REFUND_SECTIONS: LegalSection[] = [
   },
   {
     title: '3. Multi-day circuits, lodges & unbranded 4x4 car hire',
-    body: 'Multi-day safaris, lodge allocations, peak-season vehicle hires, and domestic flight tickets follow confirmed supplier terms provided on your booking confirmation (typically 30+ days notice for peak-season refunds, while non-refundable airfare or park permits follow issuer rules).',
+    body: 'Multi-day safaris, lodge allocations, peak-season vehicle hires, VIP/staff transport contracts, and domestic flight tickets follow confirmed supplier terms provided on your booking confirmation (typically 30+ days notice for peak-season refunds, while non-refundable airfare or park permits follow issuer rules).',
   },
   {
     title: '4. Itinerary modifications and date changes',
-    body: `Need to adjust arrival flights, pickup airports (WVB/WDH), or tour dates? Contact ${PROAVIA_CONTACT.email} or WhatsApp ${PROAVIA_CONTACT.whatsappDisplay} as early as possible. We accommodate date changes free of ProAvia administration fees whenever vehicle and partner lodge availability permits.`,
+    body: `Need to adjust arrival flights, pickup airports or airstrips anywhere in Namibia, or tour dates? Contact ${PROAVIA_CONTACT.email} or WhatsApp ${PROAVIA_CONTACT.whatsappDisplay} as early as possible. We accommodate date changes free of ProAvia administration fees whenever vehicle and partner lodge availability permits.`,
   },
   {
     title: '5. Weather, tides & operator cancellations',
@@ -274,7 +274,7 @@ const REFUND_SECTIONS: LegalSection[] = [
   },
   {
     title: '6. Refund processing timelines and disputes',
-    body: `Approved refunds are processed back to the original payment method within 7 to 14 business days of written cancellation confirmation (international SWIFT wire settlement times may add 3–5 banking days). Any billing or service dispute may be escalated directly to ${PROAVIA_CONTACT.email} for prompt Walvis Bay management review.`,
+    body: `Approved refunds are processed back to the original payment method within 7 to 14 business days of written cancellation confirmation (international SWIFT wire settlement times may add 3–5 banking days). Any billing or service dispute may be escalated directly to ${PROAVIA_CONTACT.email} for prompt management review.`,
   },
 ];
 

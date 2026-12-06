@@ -27,7 +27,7 @@ export function Footer() {
                 {PROAVIA_CONTACT.tagline}
               </p>
               <p className="mt-1.5 text-xs sm:text-sm text-[var(--pa-ink-muted)] max-w-md leading-relaxed">
-                ProAvia is a female-owned Namibian company running private tours, unbranded 4x4 car hire, transfers, lodge stays, and flight bookings.
+                ProAvia is a female-owned Namibian company operating nationwide—Etosha safaris, private tours, unbranded 4x4s, VIP transport, staff shuttles, lodge stays, and flights.
               </p>
             </div>
           </div>
@@ -87,6 +87,16 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/services/tours/etosha-safari/" className="hover:text-[var(--pa-navy)] hover:underline underline-offset-4 transition-colors">
+                  Etosha National Park safaris
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/corporate/" className="hover:text-[var(--pa-navy)] hover:underline underline-offset-4 transition-colors">
+                  VIP, staff &amp; corporate travel
+                </Link>
+              </li>
+              <li>
                 <Link href="/services/travel-concierge/" className="hover:text-[var(--pa-navy)] hover:underline underline-offset-4 transition-colors">
                   Flights, visas, and concierge
                 </Link>
@@ -142,7 +152,7 @@ export function Footer() {
               <span>{PROAVIA_CONTACT.secondaryHub}</span>
             </p>
             <p className="text-xs text-[var(--pa-ink-muted)] pt-1">
-              Operating across Walvis Bay WVB, Swakopmund, and Windhoek WDH.
+              Operating nationwide across all 14 regions of Namibia — Etosha, Sossusvlei, Damaraland, Zambezi, Windhoek, Walvis Bay, Swakopmund & Fish River Canyon.
             </p>
           </div>
 

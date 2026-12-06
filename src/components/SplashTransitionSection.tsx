@@ -155,7 +155,7 @@ export function SplashTransitionSection() {
           className="absolute inset-x-0 top-[48%] -translate-y-1/2 px-6 text-center pointer-events-none z-20"
         >
           <h2 className="font-display text-[clamp(2.6rem,6.8vw,6.25rem)] leading-[0.94] font-semibold text-[var(--pa-ivory)] text-balance max-w-4xl mx-auto drop-shadow-[0_4px_24px_rgba(4,17,29,0.65)]">
-            Explore Walvis Bay, Spitzkoppe, and Etosha.
+            Etosha, Sossusvlei, Coast &amp; Beyond.
           </h2>
         </div>
 

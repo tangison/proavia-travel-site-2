@@ -147,7 +147,7 @@ export function ContactSection() {
               <div className="flex items-start gap-3.5 text-white/80">
                 <MapPin className="w-5 h-5 text-[var(--pa-champagne)] shrink-0 mt-0.5" />
                 <div>
-                  <span className="block text-sm font-semibold text-white">Namibia hubs</span>
+                  <span className="block text-sm font-semibold text-white">Head office &amp; nationwide coverage</span>
                   <span className="block text-sm text-white/75">
                     {PROAVIA_CONTACT.streetAddress}
                   </span>
@@ -268,12 +268,14 @@ export function ContactSection() {
                       onChange={(e) => setTopic(e.target.value)}
                       className="w-full bg-[var(--pa-navy-deep)] border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus-visible:outline-2 focus-visible:outline-[var(--pa-champagne)]"
                     >
+                      <option value="Etosha & Multi-Day Safaris">Etosha &amp; multi-day safaris</option>
                       <option value="Tours & Expeditions">Tours and expeditions</option>
-                      <option value="4x4 Car Hire">4x4 car hire</option>
-                      <option value="Airport & City Transfers">Airport and city transfers</option>
-                      <option value="Accommodation">Accommodation stays</option>
+                      <option value="VIP & Executive Transport">VIP &amp; executive transport</option>
+                      <option value="Staff, Crew & Corporate Shuttles">Staff, crew &amp; corporate shuttles</option>
+                      <option value="4x4 Car Hire">Unbranded 4x4 car hire</option>
+                      <option value="Airport & Airstrip Transfers">Nationwide airport &amp; airstrip transfers</option>
+                      <option value="Accommodation">Lodges &amp; accommodation stays</option>
                       <option value="Flights & Visa Assistance">Flights and visa assistance</option>
-                      <option value="Corporate / Group Logistics">Corporate and group logistics</option>
                     </select>
                   </div>
                   <div>
@@ -300,7 +302,7 @@ export function ContactSection() {
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Share your destinations, traveller count, pickup airport WVB or WDH, and preferred vehicle..."
+                    placeholder="Share your Namibian destinations (Etosha, Sossusvlei, Windhoek, coast, or nationwide), passenger or staff count, pickup airport/airstrip, and vehicle needs..."
                     className="w-full bg-[var(--pa-navy-deep)] border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-white/60 focus-visible:outline-2 focus-visible:outline-[var(--pa-champagne)]"
                   />
                 </div>

@@ -95,7 +95,7 @@ export function AboutSection() {
         {/* Top Index & Centered Editorial Claim */}
         <div className="flex items-center justify-between text-xs font-semibold tracking-wider text-[var(--pa-ink-muted)]">
           <span>Why ProAvia</span>
-          <span>Walvis Bay · Namibia</span>
+          <span>All 14 Regions · Namibia</span>
         </div>
 
         <h2
@@ -106,7 +106,7 @@ export function AboutSection() {
           <span className="block text-xs font-sans font-semibold tracking-[0.12em] text-[var(--pa-gold-accessible)] mb-3">
             Local expertise
           </span>
-          Guided tours, private vehicles, and local logistics arranged by our Walvis Bay team.
+          Etosha safaris, guided tours, unbranded 4x4s, and VIP & staff logistics arranged nationwide across Namibia.
         </h2>
 
         {/* 3-Column Editorial Moments Grid */}
@@ -144,10 +144,10 @@ export function AboutSection() {
           <div className="flex flex-col gap-5 p-2 md:p-4">
             <div>
               <span className="block text-xs font-semibold tracking-wider text-[var(--pa-gold-accessible)] mb-1">
-                Our home · Erongo Region
+                Nationwide operations
               </span>
               <p className="text-sm text-[var(--pa-ink-muted)] leading-relaxed">
-                Based in Walvis Bay, where the Namib desert meets the Atlantic Ocean.
+                Headquartered in Walvis Bay with operations serving Etosha, Windhoek, Sossusvlei, Damaraland, Zambezi, and every corner of Namibia.
               </p>
             </div>
             <div>
@@ -177,7 +177,7 @@ export function AboutSection() {
               href="/services/corporate/"
               className={`${BTN.outlineNavy} min-h-[44px] px-5 py-2 text-xs`}
             >
-              <span>Explore group travel</span>
+              <span>VIP, staff &amp; corporate</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
 
@@ -192,7 +192,7 @@ export function AboutSection() {
               href="/contact/"
               className={`${BTN.outlineLight} min-h-[44px] px-5 py-2 text-xs`}
             >
-              Walvis Bay desk
+              Contact our team
             </Link>
           </div>
         </div>

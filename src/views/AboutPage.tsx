@@ -33,13 +33,13 @@ export function AboutPage({ onOpenQuote }: AboutPageProps) {
 
         <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 sm:px-10 pt-24 pb-16 md:pb-20">
           <p className="text-xs font-semibold tracking-[0.1em] text-[var(--pa-champagne)] mb-3">
-            Walvis Bay · Namibia
+            Nationwide · All 14 Regions of Namibia
           </p>
           <h1 className="font-display text-[clamp(2.4rem,4.8vw,4.5rem)] leading-[1.03] font-semibold text-white text-balance max-w-3xl">
             Female-owned travel and tourism in Namibia.
           </h1>
           <p className="mt-4 text-base md:text-lg text-white/85 max-w-2xl leading-relaxed">
-            ProAvia is a female-owned Namibian travel company based in Walvis Bay, Erongo. We coordinate tours, unbranded transport, accommodation, and travel arrangements for leisure visitors, businesses, and delegations.
+            ProAvia is a female-owned Namibian travel and mobility company operating nationwide across all 14 regions—coordinating Etosha safaris, tours, unbranded 4x4 hire, VIP & diplomatic protocols, staff & crew shuttles, and lodges.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3.5">
@@ -74,7 +74,7 @@ export function AboutPage({ onOpenQuote }: AboutPageProps) {
               Our mission
             </h2>
             <p className="mt-3 text-sm text-[var(--pa-ink-muted)] leading-relaxed">
-              We connect travellers with the Atlantic coast at Walvis Bay, the dunes of Sossusvlei, and Etosha wildlife reserves.
+              We connect leisure guests, VIPs, and corporate teams across Etosha, Sossusvlei, Damaraland, Zambezi, Windhoek, Fish River Canyon, and the Atlantic coast.
             </p>
           </article>
 
@@ -131,7 +131,7 @@ export function AboutPage({ onOpenQuote }: AboutPageProps) {
                 </p>
               </div>
               <p>
-                As a female-owned Namibian company, we arrange leisure trips, corporate delegations, shuttles, and unbranded 4x4 rentals with direct team support.
+                As a female-owned Namibian company, we manage leisure safaris, Etosha expeditions, VIP executive arrivals, daily staff & crew shuttles, and unbranded 4x4 rentals everywhere in Namibia.
               </p>
             </div>
 

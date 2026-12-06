@@ -18,6 +18,7 @@ interface JourneysSectionProps {
 
 const CATEGORIES: { id: TourCategory; label: string }[] = [
   { id: 'all', label: 'All experiences' },
+  { id: 'wildlife', label: 'Etosha & wildlife' },
   { id: 'coast', label: 'Coast and marine' },
   { id: 'desert', label: 'Desert and dunes' },
   { id: 'culture', label: 'Culture and heritage' },
@@ -130,7 +131,7 @@ export function JourneysSection({
           className="relative h-[100svh] min-h-[600px] overflow-hidden bg-[var(--pa-navy-deep)] flex items-center justify-center"
         >
           <div className="w-full h-full max-w-[1600px] mx-auto px-4 md:px-10 py-10 grid grid-cols-2 md:grid-cols-4 grid-rows-4 md:grid-rows-2 gap-3 md:gap-4">
-            {TOURS.map((tour, i) => {
+            {TOURS.slice(0, 8).map((tour, i) => {
               const verticalOffset =
                 i === 1 || i === 3 || i === 5
                   ? 'md:-translate-y-6'

@@ -5,11 +5,16 @@ import { ArrowRight, Check, Mail, MessageCircle, Minus, Plus, RotateCcw } from '
 import {
   PLANNER_ARRANGEMENTS,
   PLANNER_INTERESTS,
-  TOURS,
   TRIP_LENGTHS,
   type TourItem,
 } from '../data/proaviaData';
 import { buildInquiryDispatch } from '../lib/inquiryDispatch';
+import {
+  buildPlannerSummary,
+  calculateEstimatedPerPerson,
+  getRecommendedTours,
+  type TripLength,
+} from '../lib/planner';
 import { BTN } from '../styles/tokens';
 
 interface TripPlannerSectionProps {
@@ -19,7 +24,7 @@ interface TripPlannerSectionProps {
 export function TripPlannerSection({ onSendPlanToQuote }: TripPlannerSectionProps) {
   const [selectedArrangements, setSelectedArrangements] = useState<string[]>(['tours']);
   const [selectedInterests, setSelectedInterests] = useState<string[]>(['desert', 'coast']);
-  const [tripLength, setTripLength] = useState<(typeof TRIP_LENGTHS)[number]>('2 to 3 days');
+  const [tripLength, setTripLength] = useState<TripLength>('2 to 3 days');
   const [travellers, setTravellers] = useState<number>(2);
   const [arrivalDate, setArrivalDate] = useState<string>('');
 
@@ -40,44 +45,30 @@ export function TripPlannerSection({ onSendPlanToQuote }: TripPlannerSectionProp
     setArrivalDate('');
   };
 
-  const recommendedTours = useMemo(() => {
-    const scored = TOURS.map((tour) => {
-      let score = 0;
-      if (selectedInterests.includes('desert') && tour.category === 'desert') score += 3;
-      if (selectedInterests.includes('coast') && tour.category === 'coast') score += 3;
-      if (selectedInterests.includes('culture') && tour.category === 'culture') score += 3;
-      if (selectedInterests.includes('wildlife') && tour.category === 'multi-day') score += 4;
-      if (tripLength === '8+ days' && tour.category === 'multi-day') score += 3;
-      if (tripLength === '1 day' && tour.id === 'ultimate-walvis-day') score += 3;
-      if (tour.id === 'sandwich-harbour' && selectedInterests.includes('desert')) score += 2;
-      return { tour, score };
-    });
+  const recommendedTours = useMemo(
+    () => getRecommendedTours(selectedInterests, tripLength),
+    [selectedInterests, tripLength]
+  );
 
-    scored.sort((a, b) => b.score - a.score);
-    return scored.slice(0, 3).map((item) => item.tour);
-  }, [selectedInterests, tripLength]);
+  const estimatedPerPerson = useMemo(
+    () => calculateEstimatedPerPerson(recommendedTours),
+    [recommendedTours]
+  );
 
-  const estimatedPerPerson = useMemo(() => {
-    return recommendedTours.reduce((sum, item) => sum + item.startingPriceUsd, 0);
-  }, [recommendedTours]);
-
-  const summaryText = useMemo(() => {
-    const arrLabels = PLANNER_ARRANGEMENTS.filter((a) =>
-      selectedArrangements.includes(a.id)
-    ).map((a) => a.label);
-    const intLabels = PLANNER_INTERESTS.filter((i) =>
-      selectedInterests.includes(i.id)
-    ).map((i) => i.label);
-    const tourNames = recommendedTours.map((t) => t.title);
-
-    return [
-      `Custom Namibia trip plan, ${travellers} ${travellers === 1 ? 'traveller' : 'travellers'}, ${tripLength}`,
-      arrivalDate ? `Preferred arrival on ${arrivalDate}` : 'Preferred arrival is flexible',
-      `Services requested: ${arrLabels.join(', ')}`,
-      `Interests: ${intLabels.join(', ')}`,
-      `Suggested experiences: ${tourNames.join(', ')}`,
-    ].join('\n');
-  }, [selectedArrangements, selectedInterests, recommendedTours, travellers, tripLength, arrivalDate]);
+  const summaryText = useMemo(
+    () =>
+      buildPlannerSummary(
+        {
+          arrangements: selectedArrangements,
+          interests: selectedInterests,
+          tripLength,
+          travellers,
+          arrivalDate,
+        },
+        recommendedTours
+      ),
+    [selectedArrangements, selectedInterests, recommendedTours, travellers, tripLength, arrivalDate]
+  );
 
   const plannerDispatch = useMemo(
     () =>

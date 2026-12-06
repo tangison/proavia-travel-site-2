@@ -24,7 +24,8 @@ export function ServiceDetailPage({
     route === '/services/car-hire/' ||
     route === '/services/transport-mobility/' ||
     route === '/services/transfers/' ||
-    route === '/services/shuttles/';
+    route === '/services/shuttles/' ||
+    route === '/services/corporate/';
 
   return (
     <div className="bg-[var(--pa-paper)] text-[var(--pa-ink)]">

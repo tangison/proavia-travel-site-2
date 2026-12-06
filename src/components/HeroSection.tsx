@@ -163,7 +163,7 @@ export function HeroSection({ onOpenQuote }: HeroSectionProps) {
           ref={eyebrowRef}
           className="text-xs font-semibold tracking-[0.12em] text-[var(--pa-champagne)] mb-5 md:mb-8"
         >
-          <span>Walvis Bay · Namibia</span>
+          <span>Nationwide Across Namibia · Etosha · Coast · Desert</span>
           <span aria-hidden="true" className="block w-20 h-[1px] mx-auto mt-2.5 pa-gold-line opacity-85" />
         </p>
 
@@ -179,15 +179,15 @@ export function HeroSection({ onOpenQuote }: HeroSectionProps) {
           ref={sublineRef}
           className="mt-5 text-sm md:text-base text-white/90 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 max-w-2xl"
         >
-          <span>Sandwich Harbour 4x4 tours</span>
+          <span>Etosha safaris</span>
           <span aria-hidden="true">·</span>
-          <span>Toyota Fortuner hire</span>
+          <span>Sandwich Harbour 4x4</span>
           <span aria-hidden="true">·</span>
-          <span>WVB and WDH pickups</span>
+          <span>VIP &amp; staff transport</span>
           <span aria-hidden="true">·</span>
-          <span>Lodge stays</span>
+          <span>Unbranded 4x4 hire</span>
           <span aria-hidden="true">·</span>
-          <span>Flights and visas</span>
+          <span>All 14 regions</span>
         </p>
 
         <div

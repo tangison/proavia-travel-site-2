@@ -9,7 +9,7 @@ import { BTN } from '../styles/tokens';
 const PRIVACY_SECTIONS = [
   {
     title: '1. Information we collect',
-    body: `When you request a quote, use the trip planner, or message our travel desk, ${PROAVIA_CONTACT.companyName} (${PROAVIA_CONTACT.legalName}) collects only the contact and itinerary information you voluntarily share: your full name, email address, optional phone or WhatsApp number, preferred arrival dates, traveller count, pickup airport (WVB or WDH), and trip notes. Please do not enter payment card numbers, bank PINs, or passport scans into initial website forms.`,
+    body: `When you request a quote, use the trip planner, or message our travel desk, ${PROAVIA_CONTACT.companyName} (${PROAVIA_CONTACT.legalName}) collects only the contact and itinerary information you voluntarily share: your full name, email address, optional phone or WhatsApp number, preferred arrival dates, traveller or staff count, pickup airport or airstrip anywhere in Namibia (such as WDH, WVB, OND, MPA, ERS, or lodge airstrips), and trip notes. Please do not enter payment card numbers, bank PINs, or passport scans into initial website forms.`,
   },
   {
     title: '2. How we use your personal details',

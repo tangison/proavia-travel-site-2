@@ -52,10 +52,10 @@ const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'etosha-wildlife',
-    title: 'Namibian wildlife',
-    caption: 'Waterhole game viewing in Etosha National Park on multi-day circuits.',
-    route: '/services/tours/classic-namibia/',
-    ctaLabel: 'Explore this experience',
+    title: 'Etosha National Park safaris',
+    caption: 'Private 4x4 waterhole game drives and multi-day safaris across Etosha.',
+    route: '/services/tours/etosha-safari/',
+    ctaLabel: 'Explore Etosha safaris',
     image: MEDIA.etosha,
     alt: 'Elephant and zebras gathered beside an Etosha National Park waterhole',
   },
@@ -153,13 +153,13 @@ export function ExperiencesPage({ onOpenQuote }: ExperiencesPageProps) {
 
         <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 sm:px-10 pt-24 pb-16 md:pb-20">
           <p className="text-xs font-semibold tracking-[0.1em] text-[var(--pa-champagne)] mb-3">
-            Walvis Bay · Namibia
+            Nationwide · All 14 Regions of Namibia
           </p>
           <h1 className="font-display text-[clamp(2.4rem,4.8vw,4.5rem)] leading-[1.03] font-semibold text-white text-balance max-w-3xl">
-            Coastal routes, desert drives, and local answers.
+            Etosha safaris, desert routes, and local answers.
           </h1>
           <p className="mt-4 text-base md:text-lg text-white/85 max-w-2xl leading-relaxed">
-            Browse photos from our coastal and desert routes and read common booking answers before you travel.
+            Browse photos from our wildlife, desert, and coastal routes across Namibia and read practical answers before booking leisure, VIP, or staff transport.
           </p>
         </div>
       </section>
@@ -174,7 +174,7 @@ export function ExperiencesPage({ onOpenQuote }: ExperiencesPageProps) {
                 Namibia route gallery
               </span>
               <h2 id="gallery-heading" className="font-display text-3xl md:text-4xl font-semibold text-[var(--pa-navy)]">
-                Coastal waters and desert routes across Namibia.
+                Etosha wildlife, desert drives, and coastal routes across Namibia.
               </h2>
             </div>
             <p className="text-xs text-[var(--pa-ink-muted)]">Select any photograph to inspect details</p>

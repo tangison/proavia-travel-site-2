@@ -4,9 +4,9 @@ import { MEDIA } from '../../data/proaviaData';
 import { buildPageMetadata } from '../../lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Contact Walvis Bay Travel Desk',
+  title: 'Contact Namibia Travel & Logistics Desk',
   description:
-    'Reach ProAvia Travel & Tours on Sam Nujoma Avenue in Walvis Bay or in Windhoek by WhatsApp, phone, or written quote request.',
+    'Reach ProAvia Travel & Tours for Etosha safaris, nationwide tours, VIP & staff transport, and unbranded 4x4 hire across all 14 regions of Namibia (head office in Walvis Bay).',
   path: '/contact/',
   image: MEDIA.swakopmund,
   imageAlt: 'Warm sunset sky along the Swakopmund jetty on Namibia Atlantic coast',
