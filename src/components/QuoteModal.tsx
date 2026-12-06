@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import Link from 'next/link';
 import { Check, CheckCircle2, Copy, Mail, MessageCircle, X } from 'lucide-react';
 import {
   buildInquiryDispatch,
@@ -36,6 +37,7 @@ export function QuoteModal({
   const [preferredChannel, setPreferredChannel] = useState<DispatchChannel>('whatsapp');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [dispatch, setDispatch] = useState<PreparedDispatch | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useAccessibleModal(isOpen, dialogRef, onClose, closeBtnRef);
@@ -64,22 +66,29 @@ export function QuoteModal({
     }
 
     setErrorMsg(null);
-    const refCode = `PV-${Math.floor(100000 + Math.random() * 900000)}`;
-    const prepared = buildInquiryDispatch({
-      reference: refCode,
-      name,
-      email,
-      topic: subject || 'Custom Namibia Travel Quote',
-      arrivalDate,
-      travellers,
-      notes,
-    });
-    setDispatch(prepared);
+    setIsSubmitting(true);
+    try {
+      const refCode = `PV-${Math.floor(100000 + Math.random() * 900000)}`;
+      const prepared = buildInquiryDispatch({
+        reference: refCode,
+        name,
+        email,
+        topic: subject || 'Custom Namibia Travel Quote',
+        arrivalDate,
+        travellers,
+        notes,
+      });
+      setDispatch(prepared);
 
-    if (preferredChannel === 'whatsapp') {
-      triggerExternalRedirect(prepared.whatsappUrl, true);
-    } else {
-      triggerExternalRedirect(prepared.mailtoUrl, false);
+      if (preferredChannel === 'whatsapp') {
+        triggerExternalRedirect(prepared.whatsappUrl, true);
+      } else {
+        triggerExternalRedirect(prepared.mailtoUrl, false);
+      }
+    } catch {
+      setErrorMsg('Unable to prepare your quote right now. Please email bookings@proaviainc.com.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -317,6 +326,21 @@ export function QuoteModal({
               </p>
             )}
 
+            <p className="text-[11px] text-[var(--pa-ink-muted)] leading-relaxed">
+              No payment is taken online. By submitting you agree to our{' '}
+              <Link href="/privacy/" onClick={onClose} className="underline underline-offset-2 text-[var(--pa-navy)]">
+                Privacy Policy
+              </Link>
+              ,{' '}
+              <Link href="/terms/" onClick={onClose} className="underline underline-offset-2 text-[var(--pa-navy)]">
+                Terms
+              </Link>
+              , and{' '}
+              <Link href="/refund-policy/" onClick={onClose} className="underline underline-offset-2 text-[var(--pa-navy)]">
+                Refund Policy
+              </Link>
+              .
+            </p>
             <div className="pt-2 flex items-center justify-end gap-3">
               <button
                 type="button"
@@ -327,9 +351,14 @@ export function QuoteModal({
               </button>
               <button
                 type="submit"
-                className={`${BTN.primary} min-h-[44px] px-6 py-2.5 text-sm`}
+                disabled={isSubmitting}
+                className={`${BTN.primary} min-h-[44px] px-6 py-2.5 text-sm disabled:opacity-60 disabled:cursor-not-allowed`}
               >
-                {preferredChannel === 'whatsapp' ? 'Send to WhatsApp & Email' : 'Open Email & WhatsApp'}
+                {isSubmitting
+                  ? 'Preparing...'
+                  : preferredChannel === 'whatsapp'
+                    ? 'Send to WhatsApp & Email'
+                    : 'Open Email & WhatsApp'}
               </button>
             </div>
           </form>

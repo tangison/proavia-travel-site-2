@@ -16,6 +16,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/experiences/', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/contact/', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/privacy/', priority: 0.4, changeFrequency: 'monthly' },
+    { path: '/terms/', priority: 0.4, changeFrequency: 'monthly' },
+    { path: '/cookies/', priority: 0.3, changeFrequency: 'monthly' },
+    { path: '/refund-policy/', priority: 0.4, changeFrequency: 'monthly' },
   ];
 
   const serviceRoutes = Object.keys(SERVICE_SUBPAGES)

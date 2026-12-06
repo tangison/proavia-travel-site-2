@@ -7,6 +7,7 @@ import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { TourDetailModal } from './TourDetailModal';
 import { QuoteModal } from './QuoteModal';
+import { CookieConsentBanner } from './CookieConsentBanner';
 import type { TourItem } from '../data/proaviaData';
 
 interface ProAviaActions {
@@ -174,6 +175,7 @@ export function ProAviaShell({ children }: { children: ReactNode }) {
           onBookTour={handleRequestTourBooking}
         />
 
+        <CookieConsentBanner />
         <QuoteModal
           isOpen={quoteModalState.isOpen}
           initialSubject={quoteModalState.subject}

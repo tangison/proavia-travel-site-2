@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import Link from 'next/link';
 import { Check, CheckCircle2, Copy, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { PROAVIA_CONTACT } from '../data/proaviaData';
 import {
@@ -21,6 +22,7 @@ export function ContactSection() {
   const [preferredChannel, setPreferredChannel] = useState<DispatchChannel>('whatsapp');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [dispatch, setDispatch] = useState<PreparedDispatch | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const handleSubmit = (e: FormEvent) => {
@@ -42,22 +44,29 @@ export function ContactSection() {
     }
 
     setErrorMsg(null);
-    const refCode = `PA-${Math.floor(100000 + Math.random() * 900000)}`;
-    const prepared = buildInquiryDispatch({
-      reference: refCode,
-      name: trimmedName,
-      email: trimmedEmail,
-      phone,
-      topic,
-      arrivalDate,
-      notes: message,
-    });
-    setDispatch(prepared);
+    setIsSubmitting(true);
+    try {
+      const refCode = `PA-${Math.floor(100000 + Math.random() * 900000)}`;
+      const prepared = buildInquiryDispatch({
+        reference: refCode,
+        name: trimmedName,
+        email: trimmedEmail,
+        phone,
+        topic,
+        arrivalDate,
+        notes: message,
+      });
+      setDispatch(prepared);
 
-    if (preferredChannel === 'whatsapp') {
-      triggerExternalRedirect(prepared.whatsappUrl, true);
-    } else {
-      triggerExternalRedirect(prepared.mailtoUrl, false);
+      if (preferredChannel === 'whatsapp') {
+        triggerExternalRedirect(prepared.whatsappUrl, true);
+      } else {
+        triggerExternalRedirect(prepared.mailtoUrl, false);
+      }
+    } catch {
+      setErrorMsg('Unable to prepare your enquiry right now. Please email bookings@proaviainc.com directly.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -337,14 +346,31 @@ export function ContactSection() {
                 )}
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                  <p className="text-xs text-white/75">
-                    No payment is required now. Quotes are confirmed in writing first.
+                  <p className="text-xs text-white/75 leading-relaxed">
+                    No payment is required now. Quotes are confirmed in writing first. Subject to our{' '}
+                    <Link href="/privacy/" className="underline underline-offset-2 text-[var(--pa-champagne)] hover:text-white">
+                      Privacy Policy
+                    </Link>
+                    ,{' '}
+                    <Link href="/terms/" className="underline underline-offset-2 text-[var(--pa-champagne)] hover:text-white">
+                      Terms
+                    </Link>
+                    , and{' '}
+                    <Link href="/refund-policy/" className="underline underline-offset-2 text-[var(--pa-champagne)] hover:text-white">
+                      Cancellation Policy
+                    </Link>
+                    .
                   </p>
                   <button
                     type="submit"
-                    className={`${BTN.gold} min-h-[48px] px-7 py-3 text-sm`}
+                    disabled={isSubmitting}
+                    className={`${BTN.gold} min-h-[48px] px-7 py-3 text-sm disabled:opacity-60 disabled:cursor-not-allowed`}
                   >
-                    {preferredChannel === 'whatsapp' ? 'Send to WhatsApp & Email' : 'Send via Email & WhatsApp'}
+                    {isSubmitting
+                      ? 'Preparing enquiry...'
+                      : preferredChannel === 'whatsapp'
+                        ? 'Send to WhatsApp & Email'
+                        : 'Send via Email & WhatsApp'}
                   </button>
                 </div>
               </form>

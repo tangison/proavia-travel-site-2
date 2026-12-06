@@ -206,7 +206,7 @@ export function Footer() {
             </a>
           </p>
 
-          <div className="flex items-center gap-5">
+          <nav aria-label="Legal and social links" className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <a
               href={PROAVIA_CONTACT.facebookUrl}
               target="_blank"
@@ -220,9 +220,27 @@ export function Footer() {
               href="/privacy/"
               className="inline-flex items-center min-h-[44px] hover:text-[var(--pa-navy)] transition-colors font-medium"
             >
-              Privacy and booking information
+              Privacy Policy
             </Link>
-          </div>
+            <Link
+              href="/terms/"
+              className="inline-flex items-center min-h-[44px] hover:text-[var(--pa-navy)] transition-colors font-medium"
+            >
+              Terms &amp; Conditions
+            </Link>
+            <Link
+              href="/cookies/"
+              className="inline-flex items-center min-h-[44px] hover:text-[var(--pa-navy)] transition-colors font-medium"
+            >
+              Cookie Policy
+            </Link>
+            <Link
+              href="/refund-policy/"
+              className="inline-flex items-center min-h-[44px] hover:text-[var(--pa-navy)] transition-colors font-medium"
+            >
+              Refund Policy
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>

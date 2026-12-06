@@ -6,6 +6,7 @@ import { ExperiencesPage } from '../views/ExperiencesPage';
 import { PlanPage } from '../views/PlanPage';
 import { ContactPage } from '../views/ContactPage';
 import { PrivacyPage } from '../views/PrivacyPage';
+import { CookiesPage, RefundPolicyPage, TermsPage } from '../views/LegalPages';
 import { ServiceDetailPage } from '../views/ServiceDetailPage';
 import { TourSinglePage, ToursDirectoryPage } from '../views/ToursPages';
 import { TOURS } from '../data/proaviaData';
@@ -31,6 +32,18 @@ export function ContactPageView() {
 
 export function PrivacyPageView() {
   return <PrivacyPage />;
+}
+
+export function TermsPageView() {
+  return <TermsPage />;
+}
+
+export function CookiesPageView() {
+  return <CookiesPage />;
+}
+
+export function RefundPolicyPageView() {
+  return <RefundPolicyPage />;
 }
 
 export function ServiceDetailView({ route }: { route: string }) {
