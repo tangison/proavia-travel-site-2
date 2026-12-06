@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+:root {
+  /* ProAvia Official Brand Identity Palette (Extracted from Logo + Official CSS) */
+  --pa-navy: #071b2b;          /* Primary Deep Atlantic Navy */
+  --pa-navy-brand: #0e2240;    /* Official Logo Wordmark Navy Blue */
+  --pa-navy-deep: #04111d;     /* Midnight Marine Navy */
+  --pa-navy-hover: #12315a;    /* Interactive Atlantic Blue Hover */
+  --pa-gold-brand: #b58d3d;    /* Official Logo Metallic Gold */
+  --pa-gold-accessible: #87631d; /* WCAG AA Antique Bronze (>= 4.5:1 on Warm Ivory & Sand) */
+  --pa-champagne: #e6c486;     /* Warm Champagne Gold Highlight */
+  --pa-gold: #d5bd9c;          /* Muted Sandstone Gold */
+  --pa-gold-soft: #f2dfc1;     /* Pale Champagne Glow */
+  --pa-paper: #f7f4ed;         /* Primary Warm Ivory Canvas */
+  --pa-ivory: #faf8f4;         /* Elevated Crisp Ivory Surface */
+  --pa-sand: #efeae0;          /* Warm Namib Sand Panel */
+  --pa-ink: #132633;           /* Deep Slate-Navy Body Ink */
+  --pa-ink-muted: #52606a;     /* Muted Maritime Slate Copy */
+  --pa-obsidian: #07111a;      /* Deep Coastal Night Canvas */
+  --pa-charcoal: #13202b;      /* Secondary Dark Marine Surface */
+  --pa-border: #d9d5ca;        /* Hairline Sand Divider */
+  --pa-border-strong: #bfc4be; /* Structured Card Border */
+
+  /* Geometry & Surface Tokens */
+  --pa-radius-btn: 9999px;
+  --pa-radius-media: 1.25rem;
+  --pa-radius-media-lg: 1.75rem;
+  --pa-radius-card: 1.25rem;
+  --pa-radius-input: 0.75rem;
+  --pa-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme {
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-ibm-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy: var(--pa-navy);
+  --color-navy-brand: var(--pa-navy-brand);
+  --color-navy-deep: var(--pa-navy-deep);
+  --color-navy-hover: var(--pa-navy-hover);
+  --color-gold-brand: var(--pa-gold-brand);
+  --color-gold-accessible: var(--pa-gold-accessible);
+  --color-paper: var(--pa-paper);
+  --color-ivory: var(--pa-ivory);
+  --color-sand: var(--pa-sand);
+  --color-champagne: var(--pa-champagne);
+  --color-gold: var(--pa-gold);
+  --color-gold-soft: var(--pa-gold-soft);
+  --color-ink: var(--pa-ink);
+  --color-ink-muted: var(--pa-ink-muted);
+  --color-obsidian: var(--pa-obsidian);
+  --color-charcoal: var(--pa-charcoal);
+  --color-line: var(--pa-border);
+  --color-line-strong: var(--pa-border-strong);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--pa-ink);
+    background-color: var(--pa-paper);
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sticky Curtain-Reveal Footer guarded for tall viewports so compact laptops never clip top content */
+@media (min-width: 1024px) and (min-height: 760px) {
+  .pa-curtain-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 0;
+  }
+}
+
+/* Tokenized Reusable Round Buttons & Media Frames */
+.pa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  border-radius: var(--pa-radius-btn);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 180ms var(--pa-ease), background-color 180ms var(--pa-ease),
+    border-color 180ms var(--pa-ease), color 180ms var(--pa-ease), box-shadow 180ms var(--pa-ease);
+}
+
+.pa-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Glassmorphism Surface Utilities */
+.pa-glass-light {
+  background: linear-gradient(155deg, rgba(250, 248, 244, 0.88), rgba(247, 244, 237, 0.76));
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 18px 48px rgba(7, 27, 43, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.pa-glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  border: 1px solid rgba(217, 213, 202, 0.85);
+  box-shadow: 0 12px 32px rgba(7, 27, 43, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.pa-glass-navy {
+  background: linear-gradient(155deg, rgba(14, 34, 64, 0.8), rgba(7, 27, 43, 0.88));
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(230, 196, 134, 0.34);
+  box-shadow: 0 14px 36px rgba(4, 17, 29, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.pa-glass-dark {
+  background: rgba(7, 27, 43, 0.56);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(230, 196, 134, 0.32);
+  box-shadow: 0 10px 28px rgba(4, 17, 29, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.pa-media-frame {
+  border-radius: var(--pa-radius-media);
+  overflow: hidden;
+}
+
+.pa-card-frame {
+  border-radius: var(--pa-radius-card);
+  overflow: hidden;
+}
+
+/* First-visit 3D Ivory Curtain Reveal with Transparent Full-Colour Crest (zero box background) */
+.pa-brand-reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 48%, #ffffff 0%, var(--pa-paper) 55%, var(--pa-sand) 100%);
+  perspective: 960px;
+  animation: pa-reveal-curtain 960ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.pa-brand-reveal-orbit {
+  position: absolute;
+  width: min(74vw, 33rem);
+  aspect-ratio: 1;
+  border: 1.5px solid rgb(14 34 64 / 26%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 22px rgb(181 141 61 / 11%), 0 0 80px rgb(14 34 64 / 10%);
+  animation: pa-reveal-orbit 960ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.pa-brand-reveal-orbit-inner {
+  position: absolute;
+  width: min(54vw, 24rem);
+  aspect-ratio: 1;
+  border: 1px dashed rgb(181 141 61 / 62%);
+  border-radius: 50%;
+  animation: pa-reveal-orbit-counter 960ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.pa-brand-reveal-logo {
+  position: relative;
+  width: clamp(190px, 28vw, 310px);
+  height: auto;
+  object-fit: contain;
+  animation: pa-reveal-mark 960ms cubic-bezier(0.2, 0.75, 0.2, 1) forwards;
+}
+
+/* Subtle Navy-Champagne Ambient Radial Aura */
+.pa-navy-aura {
+  animation: pa-aura-breathe 8s ease-in-out infinite;
+}
+
+/* Subtle Metallic Gold Shimmer Hairline */
+.pa-gold-line {
+  background: linear-gradient(90deg, transparent, var(--pa-gold-brand), var(--pa-champagne), var(--pa-gold-brand), transparent);
+  background-size: 200% 100%;
+  animation: pa-shimmer-line 6s linear infinite;
+}
+
+/* Restrained vertical glide hint for hero scroll affordance */
+.pa-scroll-glide {
+  animation: pa-scroll-glide 2.2s var(--pa-ease) infinite;
+}
+
+@keyframes pa-scroll-glide {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(3px);
+    opacity: 1;
+  }
+}
+
+@keyframes pa-reveal-curtain {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+  72% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes pa-reveal-mark {
+  0% {
+    opacity: 0;
+    transform: rotateY(-20deg) rotateX(6deg) translateY(12px) scale(0.9);
+  }
+  28%,
+  72% {
+    opacity: 1;
+    transform: rotateY(0) rotateX(0) translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(5deg) translateY(-6px) scale(1.03);
+  }
+}
+
+@keyframes pa-reveal-orbit {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) rotateX(68deg) rotateZ(-22deg);
+  }
+  30%,
+  70% {
+    opacity: 1;
+    transform: scale(1) rotateX(68deg) rotateZ(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12) rotateX(68deg) rotateZ(10deg);
+  }
+}
+
+@keyframes pa-reveal-orbit-counter {
+  0% {
+    opacity: 0;
+    transform: scale(0.65) rotateX(64deg) rotateZ(24deg);
+  }
+  32%,
+  70% {
+    opacity: 0.9;
+    transform: scale(1) rotateX(64deg) rotateZ(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.16) rotateX(64deg) rotateZ(-14deg);
+  }
+}
+
+@keyframes pa-aura-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.85;
+  }
+}
+
+@keyframes pa-shimmer-line {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}

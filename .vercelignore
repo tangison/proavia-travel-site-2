@@ -1,0 +1,7 @@
+.aistudio/
+AGENTS.md
+.next/
+node_modules/
+.env*
+!.env.example
+tsconfig.tsbuildinfo

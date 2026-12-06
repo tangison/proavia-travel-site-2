@@ -1,0 +1,6 @@
+{
+  "name": "ProAvia Travel & Tours",
+  "description": "Namibia guided tours, 4x4 car hire, airport transfers, accommodation curation, and tailored travel logistics from Walvis Bay and Windhoek.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
