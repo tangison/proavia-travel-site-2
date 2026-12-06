@@ -58,7 +58,7 @@ export function ToursDirectoryPage({
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-[var(--pa-navy-deep)]/92 via-[var(--pa-navy)]/45 to-[var(--pa-navy-deep)]/30"
         />
-        <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 sm:px-10 lg:pl-[248px] lg:pr-12 xl:pl-60 py-16 md:py-20">
+        <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 sm:px-10 pt-24 pb-16 md:pb-20">
           <p className="text-xs font-semibold tracking-[0.1em] text-[var(--pa-champagne)] mb-3">
             ProAvia · Namibia tours and expeditions
           </p>
@@ -207,7 +207,7 @@ export function TourSinglePage({
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-[var(--pa-navy-deep)]/92 via-[var(--pa-navy)]/50 to-[var(--pa-navy)]/30"
         />
-        <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 sm:px-10 lg:pl-[248px] lg:pr-12 xl:pl-60 py-16 md:py-20">
+        <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 sm:px-10 pt-24 pb-16 md:pb-20">
           <p className="text-xs font-semibold tracking-[0.1em] text-[var(--pa-champagne)] mb-3">
             ProAvia · {tour.categoryLabel}
           </p>

@@ -91,7 +91,6 @@ function isRouteActive(currentPath: string, item: NavItemConfig): boolean {
   return prefixes.some((prefix) => currentPath.startsWith(prefix));
 }
 
-const IMMERSIVE_HOME_IDS = new Set(['top', 'transition']);
 const DARK_HOME_IDS = new Set(['top', 'transition', 'journeys', 'facts', 'personal-planning', 'finale', 'contact']);
 
 export function Navbar({ currentPath, onNavigate, onOpenQuote }: NavbarProps) {
@@ -109,30 +108,44 @@ export function Navbar({ currentPath, onNavigate, onOpenQuote }: NavbarProps) {
   useEffect(() => {
     let rafId = 0;
 
+    const RAIL_HEIGHT = 472;
     const updateNavState = () => {
       rafId = 0;
+      const measuredHeight = asideRef.current?.offsetHeight || 0;
+      const effectiveRailHeight = measuredHeight > 120 ? measuredHeight : RAIL_HEIGHT;
+      const railBottom = Math.min(
+        window.innerHeight - 16,
+        window.innerHeight * 0.48 + effectiveRailHeight / 2
+      );
 
       if (currentPath === '/') {
-        const probeY = window.innerHeight * 0.42;
+        const headerProbeY = 44;
         const sections = Array.from(document.querySelectorAll('main > section[id]')) as HTMLElement[];
-        let current: HTMLElement | undefined;
+        let headerSection: HTMLElement | undefined;
+
         for (const sec of sections) {
           const rect = sec.getBoundingClientRect();
-          if (rect.top <= probeY && rect.bottom > probeY) {
-            current = sec;
+          if (rect.top <= headerProbeY && rect.bottom > headerProbeY) {
+            headerSection = sec;
             break;
           }
         }
-        const currentId = current?.id || 'top';
-        setEditorialNav(!IMMERSIVE_HOME_IDS.has(currentId));
-        setOnDarkSurface(DARK_HOME_IDS.has(currentId));
+
+        const headerSectionId = headerSection?.id || 'top';
+        setOnDarkSurface(DARK_HOME_IDS.has(headerSectionId));
+
+        const servicesEl = document.getElementById('services');
+        const servicesTop = servicesEl ? servicesEl.getBoundingClientRect().top : Infinity;
+        const clearsHeroControls = window.innerHeight >= 620;
+        const showRail = clearsHeroControls && servicesTop > railBottom + 24;
+        setEditorialNav(!showRail);
       } else {
         const hero = document.querySelector('main [data-page-hero]') as HTMLElement | null;
         if (hero) {
           const rect = hero.getBoundingClientRect();
-          const inHero = rect.bottom > 88;
-          setEditorialNav(!inHero);
-          setOnDarkSurface(inHero);
+          setOnDarkSurface(rect.bottom > 64);
+          const fitsInsideHero = rect.bottom >= railBottom + 16;
+          setEditorialNav(!fitsInsideHero);
         } else {
           setEditorialNav(true);
           setOnDarkSurface(false);
@@ -300,8 +313,8 @@ export function Navbar({ currentPath, onNavigate, onOpenQuote }: NavbarProps) {
         ref={overlayRef}
         id="proavia-nav-overlay"
         data-lenis-prevent
-        role="dialog"
-        aria-modal="true"
+        role={overlayOpen ? 'dialog' : undefined}
+        aria-modal={overlayOpen ? true : undefined}
         aria-label="Site navigation"
         aria-hidden={!overlayOpen}
         tabIndex={-1}

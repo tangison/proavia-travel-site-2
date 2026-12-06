@@ -49,7 +49,7 @@ export function PrivacyPage() {
           className="absolute inset-0 bg-gradient-to-t from-[var(--pa-navy-deep)] via-[var(--pa-navy)]/65 to-[var(--pa-navy)]/40"
         />
 
-        <div className="relative z-10 w-full max-w-[1100px] mx-auto px-6 sm:px-10 lg:pl-[248px] lg:pr-12 xl:pl-60 py-14">
+        <div className="relative z-10 w-full max-w-[1100px] mx-auto px-6 sm:px-10 pt-24 pb-14">
           <p className="text-xs font-semibold tracking-[0.1em] text-[var(--pa-champagne)] mb-2">
             ProAvia · Namibia
           </p>

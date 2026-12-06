@@ -18,116 +18,145 @@ interface ServicesSectionProps {
 export function ServicesSection({
   onRequestServiceQuote,
 }: ServicesSectionProps) {
+  const pinWrapRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isSequenceActive, setIsSequenceActive] = useState(false);
   const jumpHandlerRef = useRef<((index: number) => void) | null>(null);
 
   useLayoutEffect(() => {
+    const mq = window.matchMedia(
+      '(min-width: 1024px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)'
+    );
+    const updateMatch = () => setIsSequenceActive(mq.matches);
+    updateMatch();
+    mq.addEventListener('change', updateMatch);
+    return () => mq.removeEventListener('change', updateMatch);
+  }, []);
+
+  useLayoutEffect(() => {
+    const pinWrap = pinWrapRef.current;
     const stage = stageRef.current;
     const progressEl = progressRef.current;
     const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[];
-    if (!stage || cards.length !== SERVICE_DIVISIONS.length) return;
 
-    const mm = gsap.matchMedia();
+    if (!isSequenceActive || !pinWrap || !stage || cards.length !== SERVICE_DIVISIONS.length) {
+      jumpHandlerRef.current = null;
+      return;
+    }
 
-    mm.add(
-      '(min-width: 1001px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)',
-      () => {
-        gsap.set(cards.slice(1), { xPercent: 100 });
+    const ctx = gsap.context(() => {
+      gsap.set(cards.slice(1), { xPercent: 100 });
 
-        const positions = [0];
-        const thresholds: number[] = [];
+      const positions = [0];
+      const thresholds: number[] = [];
 
-        const tl = gsap.timeline({
-          defaults: { ease: 'none' },
-          scrollTrigger: {
-            id: 'proavia-service-sequence',
-            trigger: stage,
-            start: 'center center',
-            end: () => `+=${Math.round(window.innerHeight * 2.6)}`,
-            pin: true,
-            scrub: true,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              if (progressEl) {
-                gsap.set(progressEl, { scaleX: self.progress });
-              }
-              const elapsed = self.progress * tl.duration();
-              const currentIdx = thresholds.filter((t) => elapsed >= t).length;
-              setActiveIndex(currentIdx);
-            },
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          id: 'proavia-service-sequence',
+          trigger: pinWrap,
+          start: () => `top ${Math.max(84, Math.round((window.innerHeight - pinWrap.offsetHeight) / 2))}`,
+          end: () => `+=${Math.round(window.innerHeight * 2.6)}`,
+          pin: true,
+          scrub: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            if (progressEl) {
+              gsap.set(progressEl, { scaleX: self.progress });
+            }
+            const elapsed = self.progress * tl.duration();
+            const currentIdx = thresholds.filter((t) => elapsed >= t).length;
+            setActiveIndex(currentIdx);
           },
-        });
+        },
+      });
 
-        tl.to({}, { duration: 0.25 });
+      tl.to({}, { duration: 0.25 });
 
-        for (let i = 1; i < cards.length; i++) {
-          const start = tl.duration();
-          thresholds.push(start + 0.35);
+      for (let i = 1; i < cards.length; i++) {
+        const start = tl.duration();
+        thresholds.push(start + 0.35);
 
-          const card = cards[i];
-          const prevCard = cards[i - 1];
-          const img = card.querySelector('.pv-seq-img');
-          const copyChildren = card.querySelectorAll('.pv-seq-copy > *');
+        const card = cards[i];
+        const prevCard = cards[i - 1];
+        const img = card.querySelector('.pv-seq-img');
+        const copyChildren = card.querySelectorAll('.pv-seq-copy > *');
 
-          tl.to(card, { xPercent: 0, duration: 0.78, ease: 'power2.inOut' }, start);
-          tl.to(prevCard, { xPercent: -8, duration: 0.78, ease: 'power2.inOut' }, start);
+        tl.to(card, { xPercent: 0, duration: 0.78, ease: 'power2.inOut' }, start);
+        tl.to(prevCard, { xPercent: -8, duration: 0.78, ease: 'power2.inOut' }, start);
 
-          if (img) {
-            tl.fromTo(
-              img,
-              { scale: 1.12, xPercent: -4 },
-              { scale: 1, xPercent: 0, duration: 1, ease: 'power2.out', immediateRender: false },
-              start
-            );
-          }
-
-          if (copyChildren.length) {
-            tl.fromTo(
-              copyChildren,
-              { x: 24, y: 14, opacity: 0.7 },
-              {
-                x: 0,
-                y: 0,
-                opacity: 1,
-                duration: 0.6,
-                stagger: 0.045,
-                ease: 'power2.out',
-                immediateRender: false,
-              },
-              start + 0.12
-            );
-          }
-
-          positions.push(tl.duration());
-          tl.to({}, { duration: 0.3 });
+        if (img) {
+          tl.fromTo(
+            img,
+            { scale: 1.12, xPercent: -4 },
+            { scale: 1, xPercent: 0, duration: 1, ease: 'power2.out', immediateRender: false },
+            start
+          );
         }
 
-        jumpHandlerRef.current = (idx: number) => {
-          const trigger = tl.scrollTrigger;
-          if (!trigger) {
-            setActiveIndex(idx);
-            return;
-          }
-          const progress =
-            idx === 0 ? 0 : Math.min(1, (positions[idx] + 0.02) / tl.duration());
-          const targetY = trigger.start + (trigger.end - trigger.start) * progress;
-          window.scrollTo({ top: targetY, behavior: 'smooth' });
-          setActiveIndex(idx);
-        };
+        if (copyChildren.length) {
+          tl.fromTo(
+            copyChildren,
+            { x: 24, y: 14, opacity: 0.7 },
+            {
+              x: 0,
+              y: 0,
+              opacity: 1,
+              duration: 0.6,
+              stagger: 0.045,
+              ease: 'power2.out',
+              immediateRender: false,
+            },
+            start + 0.12
+          );
+        }
 
-        return () => {
-          jumpHandlerRef.current = null;
-          gsap.set(cards, { clearProps: 'all' });
-        };
+        positions.push(tl.duration());
+        tl.to({}, { duration: 0.3 });
       }
-    );
 
-    return () => mm.revert();
-  }, []);
+      jumpHandlerRef.current = (idx: number) => {
+        const trigger = tl.scrollTrigger;
+        if (!trigger) {
+          setActiveIndex(idx);
+          return;
+        }
+        const progress =
+          idx === 0 ? 0 : Math.min(1, (positions[idx] + 0.02) / tl.duration());
+        const targetY = trigger.start + (trigger.end - trigger.start) * progress;
+        window.scrollTo({ top: targetY, behavior: 'auto' });
+        setActiveIndex(idx);
+      };
+    }, pinWrap);
+
+    ScrollTrigger.sort((a: ScrollTrigger, b: ScrollTrigger) => {
+      const x = a.trigger;
+      const y = b.trigger;
+      if (!x || !y || x === y) return 0;
+      return x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+    });
+    ScrollTrigger.refresh();
+
+    return () => {
+      jumpHandlerRef.current = null;
+      ctx.revert();
+      gsap.set(cards, { clearProps: 'all' });
+      if (progressEl) {
+        gsap.set(progressEl, { scaleX: 0 });
+      }
+      ScrollTrigger.sort((a: ScrollTrigger, b: ScrollTrigger) => {
+      const x = a.trigger;
+      const y = b.trigger;
+      if (!x || !y || x === y) return 0;
+      return x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+    });
+    ScrollTrigger.refresh();
+    };
+  }, [isSequenceActive]);
 
   const handleJump = (idx: number) => {
     setActiveIndex(idx);
@@ -156,11 +185,13 @@ export function ServicesSection({
           </p>
         </div>
 
+        {/* Pinned Tablist + Horizontal Sequence Stage */}
+        <div ref={pinWrapRef}>
         {/* Underlined Category Jump Nav */}
         <div
           role="tablist"
           aria-label="Jump to a service category"
-          className="grid grid-cols-2 lg:grid-cols-4 border-b border-[var(--pa-border-strong)] mb-8 md:mb-11"
+          className="grid grid-cols-2 lg:grid-cols-4 border-b border-[var(--pa-border-strong)] mb-6 md:mb-8"
         >
           {SERVICE_DIVISIONS.map((division, idx) => {
             const isActive = activeIndex === idx;
@@ -195,12 +226,12 @@ export function ServicesSection({
         {/* Pinned Horizontal Sequence Stage */}
         <div
           ref={stageRef}
-          className="relative lg:h-[520px] overflow-hidden rounded-2xl md:rounded-[28px] bg-[var(--pa-sand)] shadow-[0_18px_46px_rgba(7,27,43,0.1)]"
+          className={`relative ${isSequenceActive ? 'lg:h-[490px]' : ''} overflow-hidden rounded-2xl md:rounded-[28px] bg-[var(--pa-sand)] shadow-[0_18px_46px_rgba(7,27,43,0.1)]`}
         >
           {/* Bottom Progress Indicator */}
           <div
             aria-hidden="true"
-            className="hidden lg:block absolute bottom-0 inset-x-0 h-[3px] bg-white/45 z-30 pointer-events-none"
+            className={`${isSequenceActive ? 'hidden lg:block' : 'hidden'} absolute bottom-0 inset-x-0 h-[3px] bg-white/45 z-30 pointer-events-none`}
           >
             <span
               ref={progressRef}
@@ -225,9 +256,13 @@ export function ServicesSection({
                 ref={(el) => {
                   cardsRef.current[idx] = el as HTMLDivElement;
                 }}
-                className={`lg:absolute lg:inset-0 grid grid-cols-1 lg:grid-cols-12 items-stretch transition-colors duration-300 ${cardSurfaceClass} ${
-                  isMobileVisible ? 'grid' : 'hidden lg:grid'
-                }`}
+                className={`${
+                  isSequenceActive
+                    ? 'lg:absolute lg:inset-0 grid'
+                    : isMobileVisible
+                      ? 'grid lg:min-h-[490px]'
+                      : 'hidden'
+                } grid-cols-1 lg:grid-cols-12 items-stretch transition-colors duration-300 ${cardSurfaceClass}`}
               >
                 {/* Visual Panel */}
                 <div
@@ -334,6 +369,8 @@ export function ServicesSection({
               </article>
             );
           })}
+        </div>
+
         </div>
 
         {/* Trust Strip & Unified Team Banner */}
