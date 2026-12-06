@@ -24,7 +24,7 @@ export default function RouteErrorBoundary({
           Something interrupted this view.
         </h1>
         <p className="text-base text-white/80 leading-relaxed">
-          Please try again or return to the ProAvia homepage. If the issue persists, contact our Walvis Bay travel desk directly.
+          Please try again or return to the ProAvia homepage. If the issue persists, contact our Namibia travel desk directly.
         </p>
         <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
           <button

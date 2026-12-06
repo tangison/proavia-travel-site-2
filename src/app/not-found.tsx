@@ -35,7 +35,7 @@ export default function NotFoundPage() {
         </div>
         <p className="pt-4 text-xs text-white/70 inline-flex items-center justify-center gap-2">
           <Phone className="w-3.5 h-3.5 text-[var(--pa-champagne)]" aria-hidden="true" />
-          <span>Need help? Reach our Walvis Bay desk at {PROAVIA_CONTACT.email}</span>
+          <span>Need help? Reach our Namibia operations desk at {PROAVIA_CONTACT.email}</span>
         </p>
       </div>
     </section>

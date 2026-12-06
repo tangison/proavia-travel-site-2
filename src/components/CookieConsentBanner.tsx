@@ -44,45 +44,44 @@ export function CookieConsentBanner() {
     <aside
       aria-label="Cookie preferences"
       role="region"
-      className="fixed bottom-16 right-4 sm:bottom-20 sm:right-6 z-40 w-[calc(100vw-2rem)] max-w-sm pa-glass-light text-[var(--pa-ink)] rounded-2xl p-5 shadow-[0_20px_50px_rgba(7,27,43,0.28)]"
+      className="fixed bottom-16 right-3 sm:bottom-20 sm:right-6 z-40 w-[calc(100vw-1.5rem)] max-w-sm pa-glass-light text-[var(--pa-ink)] rounded-2xl px-4 py-3 shadow-[0_16px_40px_rgba(7,27,43,0.22)]"
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs font-bold tracking-[0.08em] uppercase text-[var(--pa-navy)]">
-          <Cookie className="w-4 h-4 text-[var(--pa-gold-accessible)] shrink-0" aria-hidden="true" />
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--pa-navy)]">
+          <Cookie className="w-3.5 h-3.5 text-[var(--pa-gold-accessible)] shrink-0" aria-hidden="true" />
           <span>Cookie preferences</span>
         </div>
         <button
           type="button"
           aria-label="Dismiss cookie notice"
           onClick={() => handleChoice('declined')}
-          className="w-9 h-9 -mr-1.5 -mt-1.5 rounded-full hover:bg-[var(--pa-navy)]/8 flex items-center justify-center text-[var(--pa-ink-muted)] hover:text-[var(--pa-navy)] transition-colors"
+          className="w-8 h-8 -mr-1 rounded-full hover:bg-[var(--pa-navy)]/8 flex items-center justify-center text-[var(--pa-ink-muted)] hover:text-[var(--pa-navy)] transition-colors"
         >
-          <X className="w-4 h-4" aria-hidden="true" />
+          <X className="w-3.5 h-3.5" aria-hidden="true" />
         </button>
       </div>
-      <p className="mt-2 text-xs text-[var(--pa-ink-muted)] leading-relaxed">
-        We use essential browser storage so navigation, itinerary planning, and your cookie choice work reliably. Read our{' '}
+      <p className="mt-1 text-xs text-[var(--pa-ink-muted)] leading-snug">
+        Essential browser storage saves itinerary and preference choices.{' '}
         <Link href="/cookies/" className="font-semibold text-[var(--pa-navy)] underline underline-offset-2">
-          Cookie Policy
+          Cookies
         </Link>{' '}
-        and{' '}
+        ·{' '}
         <Link href="/privacy/" className="font-semibold text-[var(--pa-navy)] underline underline-offset-2">
-          Privacy Policy
+          Privacy
         </Link>
-        .
       </p>
-      <div className="mt-4 flex flex-wrap items-center justify-end gap-2">
+      <div className="mt-2.5 flex items-center justify-end gap-2">
         <button
           type="button"
           onClick={() => handleChoice('declined')}
-          className={`${BTN.outlineLight} min-h-[44px] px-4 py-2 text-xs`}
+          className={`${BTN.outlineLight} min-h-[44px] px-4 py-1.5 text-xs`}
         >
           Decline
         </button>
         <button
           type="button"
           onClick={() => handleChoice('accepted')}
-          className={`${BTN.primary} min-h-[44px] px-4 py-2 text-xs`}
+          className={`${BTN.primary} min-h-[44px] px-4 py-1.5 text-xs`}
         >
           Accept
         </button>

@@ -97,6 +97,7 @@ const DARK_HOME_IDS = new Set(['top', 'transition', 'journeys', 'facts', 'person
 export function Navbar({ currentPath, onNavigate, onOpenQuote }: NavbarProps) {
   const [editorialNav, setEditorialNav] = useState(false);
   const [onDarkSurface, setOnDarkSurface] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
   const [overlayOpen, setOverlayOpen] = useState(false);
   const asideRef = useRef<HTMLElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
@@ -112,6 +113,7 @@ export function Navbar({ currentPath, onNavigate, onOpenQuote }: NavbarProps) {
     const RAIL_HEIGHT = 472;
     const updateNavState = () => {
       rafId = 0;
+      setScrolled(window.scrollY > 36);
       const measuredHeight = asideRef.current?.offsetHeight || 0;
       const effectiveRailHeight = measuredHeight > 120 ? measuredHeight : RAIL_HEIGHT;
       const railBottom = Math.min(
@@ -120,8 +122,8 @@ export function Navbar({ currentPath, onNavigate, onOpenQuote }: NavbarProps) {
       );
 
       if (currentPath === '/') {
-        const headerProbeY = 44;
-        const sections = Array.from(document.querySelectorAll('main > section[id]')) as HTMLElement[];
+        const headerProbeY = 56;
+        const sections = Array.from(document.querySelectorAll('main section[id]')) as HTMLElement[];
         let headerSection: HTMLElement | undefined;
 
         for (const sec of sections) {
@@ -249,65 +251,100 @@ export function Navbar({ currentPath, onNavigate, onOpenQuote }: NavbarProps) {
         </nav>
       </aside>
 
-      {/* Semantic Top Header Bar: Pinned Top-Left Menu Trigger & Top-Right Action Dock Everywhere */}
-      <header
-        aria-label="Top navigation header"
-        className={`fixed inset-x-0 top-3.5 sm:top-4 z-40 pointer-events-none px-[clamp(12px,2.2vw,40px)] flex items-center justify-between gap-3 ${
-          overlayOpen ? 'hidden' : ''
-        }`}
-      >
-        <div
-          className={`pointer-events-auto items-center gap-2 transition-all duration-200 ${
-            editorialNav ? 'flex' : 'flex lg:hidden'
-          }`}
-        >
-          <button
-            ref={menuBtnRef}
-            type="button"
-            aria-label="Open navigation menu"
-            aria-expanded={overlayOpen}
-            aria-controls="proavia-nav-overlay"
-            onClick={() => setOverlayOpen(true)}
-            className={`inline-flex items-center gap-2 rounded-full min-h-[44px] px-5 py-2 text-[12px] sm:text-[13px] font-semibold tracking-[0.05em] backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 ${
-              onDarkSurface
-                ? 'bg-[var(--pa-navy)]/82 hover:bg-[var(--pa-navy)]/95 text-[var(--pa-gold-soft)] shadow-[0_8px_24px_rgba(4,17,29,0.28)] focus-visible:outline-[var(--pa-champagne)]'
-                : 'bg-[var(--pa-ivory)]/90 hover:bg-white text-[var(--pa-navy)] shadow-[0_8px_24px_rgba(7,27,43,0.14)] focus-visible:outline-[var(--pa-navy)]'
+      {/* Semantic Top Header Bar: Frosted Full Bar When Scrolled / Light Sections, Floating Over Hero Edge */}
+      {(() => {
+        const showFrostedBar = editorialNav && (scrolled || !onDarkSurface);
+        return (
+          <header
+            aria-label="Top navigation header"
+            className={`fixed inset-x-0 z-40 px-[clamp(12px,2.2vw,40px)] flex items-center justify-between gap-3 transition-all duration-200 ${
+              overlayOpen ? 'hidden' : ''
+            } ${
+              showFrostedBar
+                ? `top-0 py-2.5 sm:py-3 pointer-events-auto backdrop-blur-xl ${
+                    onDarkSurface
+                      ? 'bg-[var(--pa-navy-deep)]/88 border-b border-white/12 shadow-[0_8px_24px_rgba(4,17,29,0.22)]'
+                      : 'bg-[var(--pa-paper)]/94 border-b border-[var(--pa-border)] shadow-[0_6px_24px_rgba(7,27,43,0.08)]'
+                  }`
+                : 'top-3.5 sm:top-4 pointer-events-none'
             }`}
           >
-            <Menu
-              className={`w-4 h-4 ${onDarkSurface ? 'text-[var(--pa-champagne)]' : 'text-[var(--pa-gold-accessible)]'}`}
-              aria-hidden="true"
-            />
-            <span>MENU</span>
-          </button>
-        </div>
+            <div
+              className={`pointer-events-auto items-center gap-3 transition-all duration-200 ${
+                editorialNav ? 'flex' : 'flex lg:hidden'
+              }`}
+            >
+              <button
+                ref={menuBtnRef}
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded={overlayOpen}
+                aria-controls="proavia-nav-overlay"
+                onClick={() => setOverlayOpen(true)}
+                className={`inline-flex items-center gap-2 rounded-full min-h-[44px] px-5 py-2 text-[12px] sm:text-[13px] font-semibold tracking-[0.05em] backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                  onDarkSurface
+                    ? 'bg-[var(--pa-navy)]/82 hover:bg-[var(--pa-navy)]/95 text-[var(--pa-gold-soft)] shadow-[0_8px_24px_rgba(4,17,29,0.28)] focus-visible:outline-[var(--pa-champagne)]'
+                    : 'bg-[var(--pa-ivory)]/95 hover:bg-white text-[var(--pa-navy)] border border-[var(--pa-border)]/70 shadow-[0_6px_18px_rgba(7,27,43,0.1)] focus-visible:outline-[var(--pa-navy)]'
+                }`}
+              >
+                <Menu
+                  className={`w-4 h-4 ${onDarkSurface ? 'text-[var(--pa-champagne)]' : 'text-[var(--pa-gold-accessible)]'}`}
+                  aria-hidden="true"
+                />
+                <span>MENU</span>
+              </button>
 
-        <div className="pointer-events-auto ml-auto flex items-center gap-2">
-          <a
-            href={PROAVIA_CONTACT.phoneHref}
-            aria-label="Call ProAvia Namibia office"
-            className={`hidden sm:inline-flex items-center gap-1.5 rounded-full min-h-[44px] px-4 py-2.5 text-xs font-semibold backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 ${
-              onDarkSurface
-                ? 'bg-[var(--pa-navy)]/80 hover:bg-[var(--pa-navy)]/95 text-[var(--pa-gold-soft)] shadow-[0_8px_24px_rgba(4,17,29,0.28)] focus-visible:outline-[var(--pa-champagne)]'
-                : 'bg-[var(--pa-ivory)]/90 hover:bg-white text-[var(--pa-navy)] shadow-[0_8px_24px_rgba(7,27,43,0.14)] focus-visible:outline-[var(--pa-navy)]'
-            }`}
-          >
-            <Phone
-              className={`w-3.5 h-3.5 ${onDarkSurface ? 'text-[var(--pa-champagne)]' : 'text-[var(--pa-gold-accessible)]'}`}
-              aria-hidden="true"
-            />
-            <span>Call</span>
-          </a>
+              {showFrostedBar && (
+                <Link
+                  href="/"
+                  onClick={(e) => handleLinkClick(e, '/')}
+                  aria-label="ProAvia home"
+                  className={`hidden md:inline-flex items-center gap-2 px-2 py-1 rounded-lg font-display text-lg font-semibold tracking-[0.02em] transition-colors ${
+                    onDarkSurface
+                      ? 'text-[var(--pa-ivory)] hover:text-[var(--pa-champagne)]'
+                      : 'text-[var(--pa-navy)] hover:text-[var(--pa-gold-accessible)]'
+                  }`}
+                >
+                  <span>ProAvia</span>
+                  <span
+                    className={`text-[10px] font-sans font-semibold tracking-[0.12em] uppercase ${
+                      onDarkSurface ? 'text-[var(--pa-champagne)]' : 'text-[var(--pa-gold-accessible)]'
+                    }`}
+                  >
+                    Namibia
+                  </span>
+                </Link>
+              )}
+            </div>
 
-          <button
-            type="button"
-            onClick={() => onOpenQuote('General Namibia Travel Quote')}
-            className={`${BTN.primary} min-h-[44px] px-5 py-2.5 text-xs tracking-[0.03em]`}
-          >
-            Request a quote
-          </button>
-        </div>
-      </header>
+            <div className="pointer-events-auto ml-auto flex items-center gap-2">
+              <a
+                href={PROAVIA_CONTACT.phoneHref}
+                aria-label="Call ProAvia Namibia office"
+                className={`hidden sm:inline-flex items-center gap-1.5 rounded-full min-h-[44px] px-4 py-2.5 text-xs font-semibold backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                  onDarkSurface
+                    ? 'bg-[var(--pa-navy)]/80 hover:bg-[var(--pa-navy)]/95 text-[var(--pa-gold-soft)] shadow-[0_8px_24px_rgba(4,17,29,0.28)] focus-visible:outline-[var(--pa-champagne)]'
+                    : 'bg-[var(--pa-ivory)]/95 hover:bg-white text-[var(--pa-navy)] border border-[var(--pa-border)]/70 shadow-[0_6px_18px_rgba(7,27,43,0.1)] focus-visible:outline-[var(--pa-navy)]'
+                }`}
+              >
+                <Phone
+                  className={`w-3.5 h-3.5 ${onDarkSurface ? 'text-[var(--pa-champagne)]' : 'text-[var(--pa-gold-accessible)]'}`}
+                  aria-hidden="true"
+                />
+                <span>Call</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => onOpenQuote('General Namibia Travel Quote')}
+                className={`${BTN.primary} min-h-[44px] px-5 py-2.5 text-xs tracking-[0.03em]`}
+              >
+                Request a quote
+              </button>
+            </div>
+          </header>
+        );
+      })()}
 
       {/* Full-Screen ProAvia Deep Atlantic Navy Glass Editorial Navigation Overlay */}
       <div

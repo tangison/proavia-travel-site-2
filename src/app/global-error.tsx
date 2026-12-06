@@ -17,7 +17,7 @@ export default function GlobalErrorBoundary({
             We could not load this page right now.
           </h1>
           <p className="text-sm sm:text-base text-white/80 leading-relaxed">
-            Try again or reach our Walvis Bay travel desk directly at bookings@proaviainc.com or WhatsApp +264 81 810 9185.
+            Try again or reach our Namibia travel desk directly at bookings@proaviainc.com or WhatsApp +264 81 810 9185.
           </p>
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
             <button

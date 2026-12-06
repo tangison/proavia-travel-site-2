@@ -119,15 +119,15 @@ export function AboutPage({ onOpenQuote }: AboutPageProps) {
               <div className="flex items-start gap-3">
                 <ShieldCheck className="w-5 h-5 text-[var(--pa-navy)] shrink-0 mt-0.5" />
                 <p>
-                  <strong className="text-[var(--pa-navy)]">Namibia Tourism Board registered.</strong> ProAvia Travel &amp; Tours operates as{' '}
-                  <strong className="text-[var(--pa-navy)]">{PROAVIA_CONTACT.legalName}</strong> in the Erongo Region.
+                  <strong className="text-[var(--pa-navy)]">Namibia Tourism Board registered.</strong> ProAvia Travel &amp; Tours operates nationwide across all 14 regions of Namibia as{' '}
+                  <strong className="text-[var(--pa-navy)]">{PROAVIA_CONTACT.legalName}</strong>.
                 </p>
               </div>
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-[var(--pa-navy)] shrink-0 mt-0.5" />
                 <p>
-                  <strong className="text-[var(--pa-navy)]">Our offices.</strong> ProAvia operates from{' '}
-                  {PROAVIA_CONTACT.streetAddress}, with ground support in {PROAVIA_CONTACT.secondaryHub}.
+                  <strong className="text-[var(--pa-navy)]">Our offices.</strong> Headquartered at{' '}
+                  {PROAVIA_CONTACT.streetAddress}, coordinating operations {PROAVIA_CONTACT.secondaryHub.toLowerCase()}.
                 </p>
               </div>
               <p>

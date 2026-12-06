@@ -191,7 +191,7 @@ export function ServicesSection({
         <div
           role="tablist"
           aria-label="Jump to a service category"
-          className="grid grid-cols-2 lg:grid-cols-4 border-b border-[var(--pa-border-strong)] mb-6 md:mb-8"
+          className="scroll-mt-24 grid grid-cols-2 lg:grid-cols-4 border-b border-[var(--pa-border-strong)] mb-6 md:mb-8"
         >
           {SERVICE_DIVISIONS.map((division, idx) => {
             const isActive = activeIndex === idx;
