@@ -114,6 +114,8 @@ export const MEDIA = {
   swakopmund: '/proavia-media/client-swakopmund-jetty-sunset.webp',
   capeFurSeals: '/proavia-media/client-cape-fur-seals-colony.webp',
   flight: '/proavia-media/service-flight.webp',
+  cargoHandling: '/proavia-media/service-cargo-handling.webp',
+  cargoHero: '/proavia-media/cargo-hero.webp',
 };
 
 export const FLEET_VEHICLES: VehicleOption[] = [
@@ -560,6 +562,28 @@ export const SERVICE_DIVISIONS: ServiceDivision[] = [
       },
     ],
   },
+  {
+    id: 'service-cargo',
+    route: '/services/cargo-handling/',
+    number: '05',
+    title: 'Airport cargo handling',
+    shortLabel: 'Cargo handling',
+    summary:
+      'Airport cargo handling supervision at Walvis Bay, Windhoek, and nationwide Namibian airports and airstrips: palletised freight, load-plan build-ups, documentation, and secure road feeder delivery.',
+    image: MEDIA.cargoHandling,
+    imageAlt: 'Ground handling officer in a high-visibility vest supervising a netted air cargo pallet on a loader at a Namibian airport apron',
+    options: [
+      {
+        id: 'cargo-handling',
+        route: '/services/cargo-handling/',
+        title: 'Airport cargo handling services',
+        subtitle: 'Palletised freight, airside supervision & documentation',
+        detail: 'Supervised loading and offloading of palletised and loose cargo, netting and build-up to airline load plans, and handling documentation coordinated with airlines and clearing agents.',
+        startingNote: 'Quoted per consignment and airport',
+        highlights: ['Walvis Bay, Windhoek & nationwide airstrips', 'Netting, weighing & pallet build-up', 'Road feeder delivery nationwide'],
+      },
+    ],
+  },
 ];
 
 export const SERVICE_SUBPAGES: Record<string, ServiceSubpageData> = {
@@ -567,15 +591,16 @@ export const SERVICE_SUBPAGES: Record<string, ServiceSubpageData> = {
     route: '/services/',
     kicker: 'ProAvia · Namibia',
     title: 'All travel and mobility services',
-    subtitle: 'Etosha safaris, guided tours, unbranded 4x4s, VIP & staff transport, stays, and flight support nationwide across Namibia.',
+    subtitle: 'Etosha safaris, guided tours, unbranded 4x4s, VIP & staff transport, cargo handling, stays, and flight support nationwide across Namibia.',
     heroImage: MEDIA.sandwichHarbour,
     heroAlt: 'Aerial view of Sandwich Harbour dunes and Atlantic Ocean',
-    whatWeProvideTitle: 'Four connected travel divisions.',
+    whatWeProvideTitle: 'Five connected travel divisions.',
     bullets: [
       'Etosha National Park safaris, guided desert & coastal tours, and nationwide multi-day expeditions.',
       'Unbranded Toyota Fortuner 4x4 rentals, VIP chauffeur SUVs, and staff/crew shuttles across all 14 regions.',
       'Wildlife lodges, desert camps, guesthouses, and self-catering stays from Etosha and Zambezi to the coast.',
       'Domestic & charter flight tickets, visa checklists, and VIP or crew airport meet-and-greet.',
+      'Airport cargo handling supervision: palletised freight, documentation, and secure road feeder delivery.',
     ],
     whatWeNeed: 'Share your arrival dates, number of travellers, and destinations so we can send one written quote.',
     pricingLabel: 'Written quotes · No payment required to enquire',
@@ -595,6 +620,7 @@ export const SERVICE_SUBPAGES: Record<string, ServiceSubpageData> = {
       { label: 'Accommodation', route: '/services/accommodation/', note: 'Etosha, Sossusvlei, Zambezi & coastal lodges' },
       { label: 'Travel concierge', route: '/services/travel-concierge/', note: 'Flights, visa guidance, and airport support' },
       { label: 'VIP, staff & corporate travel', route: '/services/corporate/', note: 'VIP protocols, staff/crew shuttles & delegations' },
+      { label: 'Airport cargo handling', route: '/services/cargo-handling/', note: 'Palletised freight, documentation & airside supervision' },
     ],
   },
   '/services/transport-mobility/': {
@@ -847,6 +873,38 @@ export const SERVICE_SUBPAGES: Record<string, ServiceSubpageData> = {
       },
     ],
   },
+  '/services/cargo-handling/': {
+    route: '/services/cargo-handling/',
+    kicker: 'ProAvia · Airport cargo handling',
+    title: 'Airport cargo handling, watched from apron to receipt.',
+    subtitle: 'Supervised palletised freight handling, netting and build-ups, handling documentation, and secure road feeder delivery at Walvis Bay, Windhoek, and nationwide Namibian airports and airstrips.',
+    heroImage: MEDIA.cargoHero,
+    heroAlt: 'Ground handling crew loading a netted cargo pallet into the open nose cargo door of a freighter aircraft on an airport apron',
+    whatWeProvideTitle: 'Airside cargo support from apron to final delivery.',
+    bullets: [
+      'Supervised loading and offloading of palletised and loose cargo at Walvis Bay WVB, Windhoek WDH, and regional airports and airstrips nationwide.',
+      'Netting, weighing, and build-up of air cargo pallets to the airline load plan, including segregation of sensitive consignments.',
+      'Handling documentation coordinated with airlines, clearing agents, and shippers, from acceptance to delivery receipts.',
+      'Secure road feeder connections between the airport, warehousing, and final delivery addresses anywhere in Namibia.',
+    ],
+    whatWeNeed: 'Send the origin or destination airport, cargo type and approximate weight, pickup or delivery address, and the required handling date.',
+    pricingLabel: 'Quoted per consignment and airport',
+    faqs: [
+      {
+        q: 'Which airports and airstrips do you cover for cargo handling?',
+        a: 'We cover Walvis Bay WVB, Windhoek WDH and Eros ERS, Ondangwa OND, Katima Mulilo MPA, and regional airstrips nationwide, with road feeder links to towns, mines, ports, and lodges.',
+      },
+      {
+        q: 'Can cargo handling be combined with road transport to the final address?',
+        a: 'Yes. Most consignments pair airside handling with our nationwide road feeder delivery, so one team watches the freight from the apron to the receiving address.',
+      },
+    ],
+    relatedLinks: [
+      { label: 'Airport & VIP transfers', route: '/services/transfers/', note: 'Flight-tracked pickups at every Namibian airport' },
+      { label: 'Staff, crew & group shuttles', route: '/services/shuttles/', note: 'Nationwide crew and workforce rotations' },
+      { label: 'Airport assistance', route: '/services/airport-assistance/', note: 'Terminal meet-and-greet and baggage support' },
+    ],
+  },
 };
 
 export const EXPERIENCE_FAQS = [
@@ -885,6 +943,7 @@ export const PLANNER_ARRANGEMENTS = [
   { id: 'transport', label: 'Transfers and car hire', hint: 'Unbranded Toyota Fortuner 4x4, SUVs, and pickups' },
   { id: 'stays-flights', label: 'Accommodation and flights', hint: 'Lodges, coastal stays, and ticketing' },
   { id: 'corporate', label: 'VIP, staff & corporate travel', hint: 'Executive VIP SUVs, staff & crew shuttles, and delegations' },
+  { id: 'cargo', label: 'Airport cargo handling', hint: 'Palletised freight, documentation, and road feeder delivery' },
 ];
 
 export const PLANNER_INTERESTS = [

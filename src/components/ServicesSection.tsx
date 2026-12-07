@@ -181,7 +181,7 @@ export function ServicesSection({
             Namibia, planned around your dates.
           </h2>
           <p className="mt-3 text-base md:text-lg text-[var(--pa-ink-muted)] leading-relaxed">
-            Book an Etosha wildlife safari, hire an unbranded Toyota Fortuner 4x4, arrange VIP & staff shuttles, or combine tours and lodges anywhere in Namibia.
+            Book an Etosha wildlife safari, hire an unbranded Toyota Fortuner 4x4, arrange VIP & staff shuttles, coordinate airport cargo handling, or combine tours and lodges anywhere in Namibia.
           </p>
         </div>
 
@@ -191,7 +191,7 @@ export function ServicesSection({
         <div
           role="tablist"
           aria-label="Jump to a service category"
-          className="scroll-mt-24 grid grid-cols-2 lg:grid-cols-4 border-b border-[var(--pa-border-strong)] mb-6 md:mb-8"
+          className="scroll-mt-24 grid grid-cols-2 lg:grid-cols-5 border-b border-[var(--pa-border-strong)] mb-6 md:mb-8"
         >
           {SERVICE_DIVISIONS.map((division, idx) => {
             const isActive = activeIndex === idx;
@@ -244,7 +244,7 @@ export function ServicesSection({
             const isMobileVisible = idx === activeIndex;
             const isReversed = idx % 2 === 1;
             const isDarkCard = division.id === 'service-assistance';
-            const isWhiteCard = division.id === 'service-transport';
+            const isWhiteCard = division.id === 'service-transport' || division.id === 'service-cargo';
             const cardSurfaceClass = isDarkCard
               ? 'bg-[var(--pa-navy)] text-[var(--pa-ivory)]'
               : isWhiteCard

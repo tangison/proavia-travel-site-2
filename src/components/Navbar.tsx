@@ -64,6 +64,12 @@ const RAIL_LINKS: NavItemConfig[] = [
     path: '/services/corporate/',
     matchPrefixes: ['/services/corporate/'],
   },
+  {
+    label: 'CARGO HANDLING',
+    overlayLabel: 'Cargo Handling',
+    path: '/services/cargo-handling/',
+    matchPrefixes: ['/services/cargo-handling/'],
+  },
   { label: 'ABOUT US', overlayLabel: 'About Us', path: '/about/', matchPrefixes: ['/about/'] },
   { label: 'GALLERY & FAQS', overlayLabel: 'Gallery & FAQs', path: '/experiences/', matchPrefixes: ['/experiences/'] },
   { label: 'CONTACT', overlayLabel: 'Contact', path: '/contact/', matchPrefixes: ['/contact/'] },
@@ -82,6 +88,7 @@ const OVERLAY_LINKS: NavItemConfig[] = [
   RAIL_LINKS[7],
   RAIL_LINKS[8],
   RAIL_LINKS[9],
+  RAIL_LINKS[10],
 ];
 
 function isRouteActive(currentPath: string, item: NavItemConfig): boolean {

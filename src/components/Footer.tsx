@@ -101,6 +101,11 @@ export function Footer() {
                   Flights, visas, and concierge
                 </Link>
               </li>
+              <li>
+                <Link href="/services/cargo-handling/" className="hover:text-[var(--pa-navy)] hover:underline underline-offset-4 transition-colors">
+                  Airport cargo handling
+                </Link>
+              </li>
             </ul>
           </div>
 

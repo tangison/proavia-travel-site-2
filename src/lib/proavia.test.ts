@@ -44,7 +44,21 @@ test('Nationwide Namibia operations cover all 14 regions without Walvis-only res
   assert.ok(whereFaq);
   assert.match(whereFaq.a, /14 regions/i);
   assert.match(whereFaq.a, /Etosha/i);
-  assert.ok(SERVICE_DIVISIONS.length === 4);
+  assert.ok(SERVICE_DIVISIONS.length === 5);
+});
+
+test('Airport cargo handling is a separate service division with its own subpage', () => {
+  const division = SERVICE_DIVISIONS.find((d) => d.id === 'service-cargo');
+  assert.ok(division, 'Expected service-cargo division in SERVICE_DIVISIONS');
+  assert.equal(division.route, '/services/cargo-handling/');
+  assert.match(division.title, /cargo handling/i);
+  const subpage = SERVICE_SUBPAGES['/services/cargo-handling/'];
+  assert.ok(subpage, 'Expected /services/cargo-handling/ subpage');
+  const combined = `${subpage.title} ${subpage.subtitle} ${subpage.bullets.join(' ')}`.toLowerCase();
+  assert.ok(combined.includes('cargo'));
+  assert.ok(combined.includes('pallet'));
+  assert.ok(combined.includes('walvis bay') || combined.includes('windhoek'));
+  assert.ok(subpage.heroImage.startsWith('/proavia-media/'));
 });
 
 test('Planner summary and inquiry dispatch build valid WhatsApp and email targets', () => {
